@@ -1,24 +1,22 @@
 from pathlib import Path
 
-# Last-cookie excuse, probate mechanism. Grandma put his name
-# on the cookie in her will, so eating it was just probating
-# early. Victim is whoever saved the cookie, actor is Grandma's
-# estate planning, consequence is the theft becomes inheritance,
-# unlike the houseplant-will line or the fridge confession, which
-# borrow another character's voice; this one cites a document.
+# Last-cookie excuse, receipt-chain mechanism. The cookie
+# slot was already sold and the receipt kept, so eating it
+# was collecting someone else's order. Actor seller, victim
+# whoever saved it, consequence receipt #8841 paid.
 LINE = (
-    "Grandma put my name on that cookie in her will. I was "
-    "just probating early."
+    "I sold that cookie to the neighbor, receipt #8841. "
+    "Eating it was just collecting his order."
 )
 
 
 def main() -> None:
-    if not 1 <= len(LINE) <= 140:
-        raise ValueError("line must fit the cap")
+    if not 1 <= len(LINE) <= 120:
+        raise ValueError("line must be 1 to 120 characters")
     if LINE != LINE.strip() or "\n" in LINE:
         raise ValueError("one trimmed line")
-    if "probating" not in LINE:
-        raise ValueError("the legal punch is the joke")
+    if "receipt" not in LINE:
+        raise ValueError("the receipt is the joke")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
